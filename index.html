@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GhostAlgo Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+.ga-root{font-family:'Syne',sans-serif;min-height:100vh;transition:background 0.3s,color 0.3s}
+.ga-root.dark{--bg:#0a0a0f;--surface:#111118;--card:#16161f;--border:#1e1e2e;--text:#e2e2e8;--muted:#6b6b80;--accent:#00ff88;--btn-text:#0a0a0f;--badge-ver-bg:rgba(0,255,136,0.1);--badge-ver-color:#00ff88;--badge-ver-border:rgba(0,255,136,0.2);--badge-and-bg:rgba(76,175,80,0.1);--badge-and-color:#81c784;--badge-and-border:rgba(76,175,80,0.2);--badge-new-bg:rgba(124,58,237,0.15);--badge-new-color:#a78bfa;--badge-new-border:rgba(124,58,237,0.25);--badge-soon-bg:rgba(107,107,128,0.15);--badge-soon-color:#6b6b80}
+.ga-root.light{--bg:#f4f4f0;--surface:#ffffff;--card:#ffffff;--border:#e0e0d8;--text:#1a1a22;--muted:#888890;--accent:#059652;--btn-text:#ffffff;--badge-ver-bg:rgba(5,150,82,0.08);--badge-ver-color:#059652;--badge-ver-border:rgba(5,150,82,0.25);--badge-and-bg:rgba(56,142,60,0.08);--badge-and-color:#2e7d32;--badge-and-border:rgba(56,142,60,0.2);--badge-new-bg:rgba(109,40,217,0.08);--badge-new-color:#6d28d9;--badge-new-border:rgba(109,40,217,0.2);--badge-soon-bg:rgba(136,136,144,0.1);--badge-soon-color:#888890}
+.ga-root{background:var(--bg);color:var(--text)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;border-bottom:1px solid var(--border);background:var(--surface);position:sticky;top:0;z-index:100;transition:background 0.3s,border-color 0.3s}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:32px;height:32px;border:1.5px solid var(--accent);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);font-weight:700;letter-spacing:-1px;transition:all 0.3s}
+.logo-text{font-size:15px;font-weight:800;letter-spacing:0.05em;color:var(--text)}
+.logo-text span{color:var(--accent);transition:color 0.3s}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-badge{font-family:'Space Mono',monospace;font-size:10px;color:var(--accent);border:1px solid var(--accent);padding:3px 8px;border-radius:2px;opacity:0.7}
+.theme-toggle{display:flex;align-items:center;gap:6px;cursor:pointer;padding:5px 10px;border-radius:20px;border:1px solid var(--border);background:var(--card);transition:all 0.2s;user-select:none}
+.theme-toggle:hover{border-color:var(--accent)}
+.toggle-track{width:32px;height:18px;border-radius:9px;position:relative;transition:background 0.3s;flex-shrink:0}
+.dark .toggle-track{background:#1e1e2e}
+.light .toggle-track{background:#d4fae8}
+.toggle-thumb{width:12px;height:12px;border-radius:50%;position:absolute;top:3px;transition:all 0.25s cubic-bezier(.34,1.56,.64,1)}
+.dark .toggle-thumb{left:3px;background:#00ff88}
+.light .toggle-thumb{left:17px;background:#059652}
+.toggle-label{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);font-weight:700;transition:color 0.3s;letter-spacing:0.05em}
+.hero{padding:3rem 2rem 2rem;text-align:center}
+.hero-tag{font-family:'Space Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.75rem;display:block;transition:color 0.3s}
+.hero h1{font-size:clamp(28px,5vw,48px);font-weight:800;line-height:1.1;margin-bottom:0.75rem;color:var(--text)}
+.hero h1 span{color:var(--accent)}
+.hero p{font-size:13px;color:var(--muted);max-width:380px;margin:0 auto 1.25rem;line-height:1.7}
+.hero-stats{display:flex;justify-content:center;gap:2rem;font-family:'Space Mono',monospace}
+.stat{text-align:center}
+.stat-num{font-size:20px;font-weight:700;color:var(--accent);display:block}
+.stat-label{color:var(--muted);font-size:10px}
+.section{padding:2rem}
+.section-header{display:flex;align-items:center;gap:10px;margin-bottom:1.25rem}
+.section-title{font-size:12px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.section-line{flex:1;height:1px;background:var(--border)}
+.apps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.app-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;transition:all 0.2s;overflow:hidden}
+.app-card.live{cursor:pointer}
+.app-card.live:hover{border-color:var(--accent);transform:translateY(-2px)}
+.app-card.dimmed{opacity:0.55}
+.app-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:1rem}
+.app-icon{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;border:1px solid var(--border);background:var(--surface)}
+.app-info{flex:1;min-width:0}
+.app-name{font-size:15px;font-weight:700;color:var(--text);margin-bottom:2px}
+.app-dev{font-size:11px;color:var(--muted);font-family:'Space Mono',monospace}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:0.75rem}
+.badge{font-size:10px;font-family:'Space Mono',monospace;padding:3px 7px;border-radius:3px;font-weight:700}
+.badge.version{background:var(--badge-ver-bg);color:var(--badge-ver-color);border:1px solid var(--badge-ver-border)}
+.badge.new{background:var(--badge-new-bg);color:var(--badge-new-color);border:1px solid var(--badge-new-border)}
+.badge.android{background:var(--badge-and-bg);color:var(--badge-and-color);border:1px solid var(--badge-and-border)}
+.badge.soon{background:var(--badge-soon-bg);color:var(--badge-soon-color);border:1px solid var(--border)}
+.app-desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:1rem}
+.app-footer{display:flex;align-items:center;justify-content:space-between}
+.app-size{font-size:10px;color:var(--muted);font-family:'Space Mono',monospace}
+.dl-btn{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;padding:7px 14px;border-radius:6px;border:none;cursor:pointer;transition:all 0.2s;letter-spacing:0.05em}
+.dl-btn.active{background:var(--accent);color:var(--btn-text)}
+.dl-btn.active:hover{transform:scale(1.04)}
+.dl-btn.disabled{background:var(--border);color:var(--muted);cursor:not-allowed}
+.vc-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin:0 2rem 2rem}
+.vc-header{display:flex;align-items:center;gap:8px;margin-bottom:1rem}
+.vc-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.vc-title{font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
+.vc-row{display:flex;align-items:center;gap:12px;padding:9px 12px;background:var(--surface);border:1px solid var(--border);border-radius:8px;margin-bottom:6px}
+.vc-app{font-size:13px;font-weight:600;flex:1;color:var(--text)}
+.vc-ver{font-family:'Space Mono',monospace;font-size:11px;color:var(--accent)}
+.vc-status{font-size:10px;font-family:'Space Mono',monospace;padding:2px 6px;border-radius:3px;background:var(--badge-ver-bg);color:var(--badge-ver-color);border:1px solid var(--badge-ver-border)}
+.vc-status.soon{background:var(--badge-new-bg);color:var(--badge-new-color);border-color:var(--badge-new-border)}
+footer{text-align:center;padding:2rem;border-top:1px solid var(--border);font-family:'Space Mono',monospace;font-size:10px;color:var(--muted)}
+footer span{color:var(--accent)}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:10px 16px;font-size:12px;font-family:'Space Mono',monospace;color:var(--accent);transform:translateY(80px);opacity:0;transition:all 0.3s;pointer-events:none;z-index:9999}
+.toast.show{transform:translateY(0);opacity:1}
+</style>
+</head>
+<body>
+<div class="ga-root dark" id="root">
+<nav>
+  <div class="logo">
+    <div class="logo-icon">GA</div>
+    <div class="logo-text">Ghost<span>Algo</span> Store</div>
+  </div>
+  <div class="nav-right">
+    <div class="nav-badge">BETA v0.1</div>
+    <div class="theme-toggle" onclick="toggleTheme()">
+      <div class="toggle-track"><div class="toggle-thumb"></div></div>
+      <span class="toggle-label" id="themeLabel">DARK</span>
+    </div>
+  </div>
+</nav>
+<div class="hero">
+  <span class="hero-tag">// Independent Android Apps</span>
+  <h1>Apps Built<br>Different.<br><span>By GhostAlgo.</span></h1>
+  <p>No ads. No tracking. Direct APK downloads from the source.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">1</span><span class="stat-label">LIVE APP</span></div>
+    <div class="stat"><span class="stat-num">0</span><span class="stat-label">TRACKERS</span></div>
+    <div class="stat"><span class="stat-num">∞</span><span class="stat-label">UPDATES</span></div>
+  </div>
+</div>
+<div class="section">
+  <div class="section-header">
+    <span class="section-title">Available Now</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="apps-grid">
+    <div class="app-card live" onclick="handleDownload('ShortShield','v0.2.0')">
+      <div class="app-header">
+        <div class="app-icon">🛡️</div>
+        <div class="app-info">
+          <div class="app-name">ShortShield</div>
+          <div class="app-dev">by GhostAlgo</div>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="badge version">v0.2.0</span>
+        <span class="badge android">Android</span>
+        <span class="badge new">NEW</span>
+      </div>
+      <div class="app-desc">Block short-form video across YouTube, Instagram, TikTok & more. Scheduling, stats tracking, Quick Settings tile. Accessibility-powered.</div>
+      <div class="app-footer">
+        <span class="app-size">APK · ~4MB</span>
+        <!-- REPLACE href WITH YOUR GITHUB RELEASE APK LINK -->
+        <a href="YOUR_APK_LINK_HERE" download>
+          <button class="dl-btn active">↓ Download APK</button>
+        </a>
+      </div>
+    </div>
+    <div class="app-card dimmed">
+      <div class="app-header">
+        <div class="app-icon">📦</div>
+        <div class="app-info">
+          <div class="app-name">Next App</div>
+          <div class="app-dev">by GhostAlgo</div>
+        </div>
+      </div>
+      <div class="badges"><span class="badge soon">COMING SOON</span></div>
+      <div class="app-desc">Your next GhostAlgo release goes here.</div>
+      <div class="app-footer">
+        <span class="app-size">—</span>
+        <button class="dl-btn disabled">Notify Me</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="vc-box">
+  <div class="vc-header">
+    <div class="vc-dot"></div>
+    <span class="vc-title">Auto Version Checker</span>
+  </div>
+  <div class="vc-row">
+    <span class="vc-app">ShortShield</span>
+    <span class="vc-ver" id="ss-ver">Checking...</span>
+    <span class="vc-status" id="ss-status">...</span>
+  </div>
+  <div class="vc-row" style="opacity:0.5">
+    <span class="vc-app">Next App</span>
+    <span class="vc-ver">—</span>
+    <span class="vc-status soon">IN DEV</span>
+  </div>
+</div>
+<footer>
+  <p>Built by <span>GhostAlgo</span> · Open. Free. Yours.</p>
+  <p style="margin-top:5px;font-size:9px;opacity:0.5">No Play Store. No middleman. Just APKs.</p>
+</footer>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+// REPLACE with your GitHub username and repo name
+const GITHUB_USER = 'YOUR_GITHUB_USERNAME';
+const GITHUB_REPO = 'ShortShield';
+const CURRENT_VER = 'v0.2.0';
+
+async function checkVersion() {
+  try {
+    const res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/releases/latest`);
+    const data = await res.json();
+    const latest = data.tag_name || CURRENT_VER;
+    document.getElementById('ss-ver').textContent = latest;
+    const isLatest = latest === CURRENT_VER;
+    const statusEl = document.getElementById('ss-status');
+    statusEl.textContent = isLatest ? 'LATEST' : 'UPDATE!';
+    if (!isLatest) { statusEl.style.background='rgba(239,68,68,0.1)'; statusEl.style.color='#f87171'; statusEl.style.borderColor='rgba(239,68,68,0.3)'; }
+  } catch(e) {
+    document.getElementById('ss-ver').textContent = CURRENT_VER;
+    document.getElementById('ss-status').textContent = 'LATEST';
+  }
+}
+
+function toggleTheme() {
+  const root = document.getElementById('root');
+  const label = document.getElementById('themeLabel');
+  const isDark = root.classList.contains('dark');
+  root.classList.toggle('dark', !isDark);
+  root.classList.toggle('light', isDark);
+  label.textContent = isDark ? 'LIGHT' : 'DARK';
+}
+
+function handleDownload(name, ver) {
+  const t = document.getElementById('toast');
+  t.textContent = '↓ ' + name + ' ' + ver + ' — download starting...';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+checkVersion();
+</script>
+</body>
+</html>
