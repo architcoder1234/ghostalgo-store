@@ -435,7 +435,7 @@ footer p + p{margin-top:4px;font-size:9px;opacity:.5}
           <div class="dl-count">↓ <span id="featDl">247</span></div>
         </div>
       </div>
-      <button class="dl-btn active" onclick="event.stopPropagation();handleDL('ShortShield','v0.2.0')">↓ Download</button>
+      <button class="dl-btn active" onclick="event.stopPropagation();handleDL('ShortShield','v0.3.0')">↓ Download</button>
     </div>
 
     <div class="section-head" style="margin-top:1.5rem">
@@ -457,7 +457,7 @@ footer p + p{margin-top:4px;font-size:9px;opacity:.5}
           <span class="rev-count">(12)</span>
         </div>
         <div class="app-badges">
-          <span class="badge badge-ver">v0.2.0</span>
+          <span class="badge badge-ver">v0.3.0</span>
           <span class="badge badge-and">Android</span>
           <span class="badge badge-new">NEW</span>
           <span class="badge badge-free">FREE</span>
@@ -465,7 +465,7 @@ footer p + p{margin-top:4px;font-size:9px;opacity:.5}
         <div class="app-desc">Block short-form video across YouTube, Instagram, TikTok & more. Accessibility-powered.</div>
         <div class="app-card-foot">
           <span class="app-size">~4MB</span>
-          <button class="dl-btn active" onclick="event.stopPropagation();handleDL('ShortShield','v0.2.0')">↓ Get</button>
+          <button class="dl-btn active" onclick="event.stopPropagation();handleDL('ShortShield','v0.3.0')">↓ Get</button>
         </div>
       </div>
 
@@ -518,7 +518,7 @@ footer p + p{margin-top:4px;font-size:9px;opacity:.5}
     <div class="vc-head"><div class="vc-dot"></div><span class="vc-title">Live Version Tracker</span></div>
     <div class="vc-row">
       <span class="vc-app">ShortShield</span>
-      <span class="vc-ver" id="ssVer">v0.2.0</span>
+      <span class="vc-ver" id="ssVer">v0.3.0</span>
       <span class="vc-status vc-latest" id="ssStatus">LATEST</span>
       <button class="vc-check-btn" onclick="checkVer()">↻ Check</button>
     </div>
@@ -553,13 +553,13 @@ footer p + p{margin-top:4px;font-size:9px;opacity:.5}
         <div class="detail-name">ShortShield</div>
         <div class="detail-dev">by GhostAlgo · Android App</div>
         <div class="detail-badges">
-          <span class="badge badge-ver">v0.2.0</span>
+          <span class="badge badge-ver">v0.3.0</span>
           <span class="badge badge-and">Android 7+</span>
           <span class="badge badge-new">NEW</span>
           <span class="badge badge-free">FREE</span>
         </div>
         <div class="detail-actions">
-          <button class="dl-main-btn" onclick="handleDL('ShortShield','v0.2.0')">↓ Download APK (~4MB)</button>
+          <button class="dl-main-btn" onclick="handleDL('ShortShield','v0.3.0')">↓ Download APK (~4MB)</button>
           <button class="share-btn" onclick="showToast('Link copied!','success')">⎘ Share</button>
           <button class="wl-btn" id="detailWL" onclick="toggleWL(this,'ShortShield')" style="padding:7px 10px;font-size:16px">♡</button>
         </div>
@@ -781,7 +781,7 @@ let userDownloads=0, userWishlist=[], userReviews=0, userActivity=[];
 let dlCount=247, selectedRating=0;
 const users={'archit':'ghost123','admin':'admin123','ghostalgo':'ghost2024'};
 const allApps=[
-  {name:'ShortShield',dev:'GhostAlgo',cat:'security productivity',icon:'🛡️',ver:'v0.2.0',desc:'Block short-form video across YouTube, Instagram, TikTok & more.',page:'detail'},
+  {name:'ShortShield',dev:'GhostAlgo',cat:'security productivity',icon:'🛡️',ver:'v0.3.0',desc:'Block short-form video across YouTube, Instagram, TikTok & more.',page:'detail'},
   {name:'GhostTools',dev:'GhostAlgo',cat:'tools',icon:'🔧',ver:'soon',desc:'Suite of developer utilities.'},
   {name:'NOW Mobile',dev:'GhostAlgo',cat:'games',icon:'🌐',ver:'soon',desc:'Anime-inspired open world RPG companion app.'}
 ];
@@ -839,16 +839,33 @@ function handleSearch(q){
 }
 
 // ── DOWNLOAD ──
+// ── Real APK Links ──
+const APK_LINKS = {
+  'ShortShield': 'https://github.com/architcoder1234/ShortShield/releases/download/v0.3.0/app-release.apk',
+};
+
 function handleDL(name,ver){
   dlCount++;
   document.getElementById('totalDl').textContent=dlCount;
   document.getElementById('featDl').textContent=dlCount;
-  document.getElementById('infoDownloads').textContent=dlCount;
+  if(document.getElementById('infoDownloads')) document.getElementById('infoDownloads').textContent=dlCount;
   if(isLoggedIn){
     userDownloads++;
     userActivity.unshift({type:'dl',text:`Downloaded <strong>${name}</strong> ${ver}`,time:'Just now'});
   }
-  showToast(`↓ ${name} ${ver} downloading...`,'success');
+  // Real APK download
+  const url = APK_LINKS[name];
+  if(url){
+    const a=document.createElement('a');
+    a.href=url;
+    // proper filename: ShortShield-v0.3.0.apk
+    a.download=name.replace(/\s+/g,'')+'-'+ver+'.apk';
+    a.target='_blank';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    showToast(`↓ ${name} ${ver} — download started!`,'success');
+  } else {
+    showToast(`↓ ${name} ${ver} — link coming soon!`,'warn');
+  }
 }
 
 // ── WISHLIST ──
@@ -915,7 +932,7 @@ function checkVer(){
   const v=document.getElementById('ssVer');
   const s=document.getElementById('ssStatus');
   v.textContent='...';s.textContent='...';
-  setTimeout(()=>{v.textContent='v0.2.0';s.textContent='LATEST';showToast('ShortShield is up to date!','success');},1200);
+  setTimeout(()=>{v.textContent='v0.3.0';s.textContent='LATEST';showToast('ShortShield is up to date!','success');},1200);
 }
 
 // ── AUTH ──
@@ -976,7 +993,7 @@ function updateProfile(){
   document.getElementById('pRevs').textContent=userReviews;
   const wlGrid=document.getElementById('wlGrid');
   if(userWishlist.length===0){wlGrid.innerHTML='<div style="font-size:12px;color:var(--mt);font-style:italic">No apps wishlisted yet.</div>';}
-  else{wlGrid.innerHTML=userWishlist.map(n=>`<div class="wl-item" onclick="showPage('detail')"><div class="wl-item-icon">${n==='ShortShield'?'🛡️':'📦'}</div><div><div class="wl-item-name">${n}</div><div class="wl-item-ver">${n==='ShortShield'?'v0.2.0':'—'}</div></div></div>`).join('');}
+  else{wlGrid.innerHTML=userWishlist.map(n=>`<div class="wl-item" onclick="showPage('detail')"><div class="wl-item-icon">${n==='ShortShield'?'🛡️':'📦'}</div><div><div class="wl-item-name">${n}</div><div class="wl-item-ver">${n==='ShortShield'?'v0.3.0':'—'}</div></div></div>`).join('');}
   const al=document.getElementById('activityList');
   if(userActivity.length===0){al.innerHTML='<div style="font-size:12px;color:var(--mt);font-style:italic">No activity yet.</div>';}
   else{al.innerHTML=userActivity.slice(0,8).map(a=>`<div class="activity-item"><div class="activity-dot ${a.type}"></div><div class="activity-text">${a.text}</div><span class="activity-time">${a.time}</span></div>`).join('');}
